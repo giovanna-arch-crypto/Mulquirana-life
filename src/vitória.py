@@ -12,4 +12,3 @@ def desenhar_vitoria(tela, total):
     tela.fill(branco)
     texto = fonte.render("Parabéns! Você derrotou o gerente com os seus argumentos inteligentes!", True, preto)
     tela.blit(texto, (35, 200))
-    tela.blit(pontos, (245, 250))
