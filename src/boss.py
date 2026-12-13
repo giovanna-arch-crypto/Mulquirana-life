@@ -43,7 +43,7 @@ import random
 import pygame
 
 #fundo
-backgroundBoss = pygame.image.load("Mulquirana-life/assets/backgrounds/gerente-bravo.jpg")
+backgroundBoss = pygame.image.load("assets/backgrounds/gerente-bravo.jpg")
 backgroundBoss = pygame.transform.scale(
     backgroundBoss,
     (800, 600)

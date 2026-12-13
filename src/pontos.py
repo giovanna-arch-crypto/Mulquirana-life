@@ -1,7 +1,7 @@
 import pygame
 import random
 
-style_cupom = pygame.image.load("Mulquirana-life/assets/backgrounds/cupons_positivos_negativos.png").convert_alpha()
+style_cupom = pygame.image.load("assets/backgrounds/cupons_positivos_negativos.png").convert_alpha()
 
 LARG_frame = style_cupom.get_width() // 3
 ALT_frame = style_cupom.get_height() // 2

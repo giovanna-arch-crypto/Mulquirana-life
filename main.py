@@ -13,7 +13,7 @@ pygame.display.set_caption("Muquirana Life")
 #background
 import os
 print(os.getcwd())
-background = pygame.image.load("Mulquirana-life/assets/backgrounds/fundo supermercado.png")
+background = pygame.image.load("assets/backgrounds/fundo supermercado.png")
 background = pygame.transform.scale(
     background,
     (800, 600)
