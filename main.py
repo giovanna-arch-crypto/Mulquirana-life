@@ -13,7 +13,7 @@ pygame.display.set_caption("Muquirana Life")
 #background
 import os
 print(os.getcwd())
-background = pygame.image.load("assets/backgrounds/fundo supermercado.png")
+background = pygame.image.load("Mulquirana-life/assets/backgrounds/fundo supermercado.png")
 background = pygame.transform.scale(
     background,
     (800, 600)
@@ -34,6 +34,8 @@ relogio = pygame.time.Clock()
 #derrota
 from src.derrota import desenhar_derrota
 
+#vitória
+from src.vitória import desenhar_vitoria
 
 #cupons
 from src.pontos import criar_cupom, movimento, draw_cupom, soma
@@ -74,7 +76,10 @@ while rodando:
                 if evento.key == pygame.K_r:       
                     with open("checkpoint.csv", "r") as arq:
                         if "boss" in arq.read():
-                            boss.vidas[0] = 1
+                            boss.vidas[0] = 3
+                            boss.vidas[1] = 3
+                            boss.partida = 1
+                            boss.part = 0
                             boss.rolados = False
                             estado = "boss"
                         else:
@@ -147,8 +152,11 @@ while rodando:
         if boss.vidas[1] == 0:
             with open ("checkpoint.csv", "w") as arq:
                 arq.write ("")
+            estado = "vitória"
     elif estado == "pausado":
         desenhar_pausa(tela)
+    elif estado == "vitória":
+        desenhar_vitoria(tela, total)
     pygame.display.flip()
 
 

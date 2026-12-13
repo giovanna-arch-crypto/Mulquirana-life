@@ -1,7 +1,7 @@
 import pygame
 import random
 
-style_cupom = pygame.image.load("assets/backgrounds/cupons_positivos_negativos.png").convert_alpha()
+style_cupom = pygame.image.load("Mulquirana-life/assets/backgrounds/cupons_positivos_negativos.png").convert_alpha()
 
 LARG_frame = style_cupom.get_width() // 3
 ALT_frame = style_cupom.get_height() // 2
@@ -36,7 +36,7 @@ def criar_cupom():
         #posições
         "funcao": random.choice([10,25,50,-10,-25]), #pra escolher uma função aleatória dentro do vetor
         "img_func": img_igual("funcao"),
-        "x": random.randint(0, 550), #pra aparecer em cantos aleatórios
+        "x": random.randint(0, 450), #pra aparecer em cantos aleatórios
         "y": random.randint(-700, -50),
         #dimensões
         "largura": 90,
@@ -61,7 +61,7 @@ def movimento(cupom, dt):
         cupom["y"] += cupom["vy"] * dt #aplica a velocidade na posição do y
         cupom["rect"].y = cupom["y"] #atualiza o retângulo para a posição correspondente
         if cupom["y"] > 425:
-            cupom["x"] = random.randint(0, 550)
+            cupom["x"] = random.randint(0, 450)
             cupom["y"] = random.randint(-700, -50)
             cupom["vy"] = 180.0
             cupom["funcao"] = random.choice([10,25,50,-10,-25])

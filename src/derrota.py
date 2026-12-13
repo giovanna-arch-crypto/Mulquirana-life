@@ -1,6 +1,3 @@
-derrota = {
-    "texto": "Aperte R para reiniciar a fase!"
-}
 import pygame
 #cores
 preto = (0, 0, 0)
@@ -14,8 +11,5 @@ fonte = pygame.font.Font(None, 35)
 #desenhar tela de derrota
 def desenhar_derrota(tela):
     tela.fill(preto)
-    texto = fonte.render(derrota["texto"], True, branco)
-    pos_x = 150
-    pos_y = 200
-    tela.blit(texto, (pos_x, pos_y))
-
+    texto = fonte.render("Aperte R para reiniciar a fase!", True, branco)
+    tela.blit(texto, (150, 200))
