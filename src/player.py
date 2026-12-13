@@ -9,10 +9,8 @@ def carregar_muquirana(linha, quantd):
     for coluna in range (quantd):
         x = coluna * LARG_frame
         y = linha * ALT_frame
-
         frame = style_sprite.subsurface((x, y, LARG_frame, ALT_frame)
 )
-
         frame = pygame.transform.scale(frame,(220, 246))
         frames.append(frame)
     return frames
@@ -57,10 +55,12 @@ def move(p):
             p["rect"].x += p["velocidade"]
             p["acao"] = "correndo_direita"
             p["direcao"] = "direita"
-        if teclas [pygame.K_a]:
+        elif teclas [pygame.K_a]:
             p["rect"].x -= p["velocidade"]
             p["acao"] = "correndo_esquerda"
             p["direcao"] = "esquerda"
+        else:
+            p["acao"] = "parado"
         #bordas
         if p["rect"].left < 0:
             p["rect"].left = 0
@@ -70,12 +70,6 @@ def move(p):
             p["rect"].top = 0
         if p["rect"].bottom > 600:
             p["rect"].bottom = 600
-        if teclas [pygame.K_d]:
-            Player["acao"] = "correndo_direita"
-        elif teclas [pygame.K_a]:
-            Player ["acao"] = "correndo_esquerda"
-        else:
-            Player["acao"] = "parado"
 
 def animar (Player, dt):
     frames = Player["animacoes"][Player["acao"]]    
