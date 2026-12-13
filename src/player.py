@@ -95,4 +95,3 @@ def draw(Player, tela):
     if Player["acao"] == "parado" and Player["direcao"] == "esquerda":
         imagem = pygame.transform.flip(imagem, True, False)
     tela.blit(imagem, (Player["rect"].x - 50, Player["rect"].y - 0))
-    pygame.draw.rect(tela, (255, 0, 0), Player["rect"], 2)
