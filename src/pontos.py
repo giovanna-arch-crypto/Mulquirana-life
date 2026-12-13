@@ -1,22 +1,54 @@
 import pygame
 import random
+
+style_cupom = pygame.image.load("assets/backgrounds/cupons_positivos_negativos.png").convert_alpha()
+
+LARG_frame = style_cupom.get_width() // 3
+ALT_frame = style_cupom.get_height() // 2
+
+def carregar_cupons(linha, quantd):
+    frames = []
+    for coluna in range (quantd):
+        x = coluna * LARG_frame
+        y = linha * ALT_frame
+        frame = style_cupom.subsurface((x, y, LARG_frame, ALT_frame))
+        frame = pygame.transform.scale(frame,(90, 100))
+        frames.append(frame)
+    return frames
+
+cupons_amarelos = carregar_cupons(0, 3)
+cupons_vermelhos = carregar_cupons (1, 2)
+
+def img_igual(funcao):
+    if funcao == 10:
+        return cupons_amarelos[0]
+    elif funcao == 25:
+        return cupons_amarelos[1]
+    elif funcao == 50:
+        return cupons_amarelos[2]
+    elif funcao == -10:
+        return cupons_vermelhos[0]
+    elif funcao == -25:
+        return cupons_vermelhos[1]
+
 def criar_cupom():
     cupom = {
         #posições
         "funcao": random.choice([10,25,50,-10,-25]), #pra escolher uma função aleatória dentro do vetor
+        "img_func": img_igual("funcao"),
         "x": random.randint(0, 550), #pra aparecer em cantos aleatórios
         "y": random.randint(-700, -50),
         #dimensões
-        "largura": 10,
-        "altura": 20,
+        "largura": 90,
+        "altura": 100,
         #velocidade inicial
         "vy": 180.0,
         #gravidade
         "gravidade": 400.0,
-        #cor
-        "corboa": (0, 255, 0),
-        "corruim": (220, 20, 60),
     }
+    #define a imgem com base no valor de cima
+    cupom["img_func"] = img_igual(cupom["funcao"])
+
     cupom["rect"] = pygame.Rect (
         cupom["x"],
         cupom["y"],
@@ -33,13 +65,14 @@ def movimento(cupom, dt):
             cupom["y"] = random.randint(-700, -50)
             cupom["vy"] = 180.0
             cupom["funcao"] = random.choice([10,25,50,-10,-25])
+            cupom["img_func"] = img_igual(cupom["funcao"])
             cupom["rect"].x = cupom["x"]
             cupom["rect"].y = cupom["y"]
 def draw_cupom(cupom,funcao,tela):
     if funcao > 0:
-        pygame.draw.rect(tela, cupom["corboa"], cupom["rect"])
+        tela.blit(cupom["img_func"], cupom["rect"])
     else:
-        pygame.draw.rect(tela, cupom["corruim"], cupom["rect"])
+        tela.blit(cupom["img_func"], cupom["rect"])
 def soma(num, total):
     total+= num
     return total
