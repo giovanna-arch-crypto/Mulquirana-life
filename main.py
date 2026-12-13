@@ -62,10 +62,14 @@ while rodando:
                 if evento.key == pygame.K_RETURN:
                     resultado = selec_opcao()
                     if resultado == "jogar":
-                        estado = "jogo"
+                        with open("checkpoint.csv", "r") as arq:
+                            if "boss" in arq.read():
+                                estado = "boss"
+                            else:
+                                estado = "jogo"
                     elif resultado == "sair":
                         rodando = False
-        if estado == "derrota":
+        elif estado == "derrota":
             if evento.type == pygame.KEYDOWN:
                 if evento.key == pygame.K_r:       
                     with open("checkpoint.csv", "r") as arq:
@@ -80,10 +84,10 @@ while rodando:
                                 cupom = criar_cupom()
                                 grupo_cupons.append(cupom)
                             estado = "jogo"
-        if estado == "boss":
+        elif estado == "boss":
             with open("checkpoint.csv", "w") as arq:
-                if boss.vidas[1]>0:
-                    arq.write("boss")
+                arq.write("boss")
+            estado = "boss"
             if evento.type == pygame.KEYDOWN:
                 if evento.key == pygame.K_RETURN and not boss.rolagem:
                     boss.rolagem = True
@@ -108,6 +112,8 @@ while rodando:
                     elif resultado == "sair":
                         rodando = False
                     elif resultado == "reiniciar":
+                        with open("checkpoint.csv", "w") as arq:
+                            arq.write("")
                         estado = "derrota"
     #desenho do menu
     if estado == "menu":
@@ -128,6 +134,8 @@ while rodando:
             if total >= 500:
                 estado = "boss"
             if total < 0:
+                with open("checkpoint.csv", "w") as arq:
+                    arq.write("")
                 estado = "derrota"
         draw(Player, tela)
     elif estado == "derrota":
@@ -138,7 +146,7 @@ while rodando:
             estado = "derrota"
         if boss.vidas[1] == 0:
             with open ("checkpoint.csv", "w") as arq:
-                arq.write
+                arq.write ("")
     elif estado == "pausado":
         desenhar_pausa(tela)
     pygame.display.flip()
