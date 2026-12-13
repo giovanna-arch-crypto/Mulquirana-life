@@ -1,35 +1,34 @@
 import pygame
-style_sheet = pygame.image.load("assets/backgrounds/style_sheet_mulkirana_limpo.png").convert_alpha()
+style_sprite = pygame.image.load("assets/backgrounds/style_sheet_mulkirana_limpo.png").convert_alpha()
 
-LARG_frame = style_sheet.get_width() // 8
-ALT_frame = style_sheet.get_height() // 3     
+LARG_frame = style_sprite.get_width() // 8
+ALT_frame = style_sprite.get_height() // 3     
 
-def carregar_frames (linha, quantd):
+def carregar_muquirana(linha, quantd):
     frames = []
     for coluna in range (quantd):
         x = coluna * LARG_frame
         y = linha * ALT_frame
 
-        frame = style_sheet.subsurface(
-           (x, y, LARG_frame, ALT_frame)
+        frame = style_sprite.subsurface((x, y, LARG_frame, ALT_frame)
 )
 
-        frame = pygame.transform.scale(frame,(120, 146))
+        frame = pygame.transform.scale(frame,(220, 246))
         frames.append(frame)
     return frames
 
 #animações da mulkirana/player
-parado = carregar_frames (0, 1)
-correndo_direita = carregar_frames(1, 1)
-correndo_esquerda = carregar_frames (2, 1)
+parado = carregar_muquirana (0, 6)
+correndo_direita = carregar_muquirana(1, 8)
+correndo_esquerda = carregar_muquirana (2, 8)
 
 Player = {
     #posições
     "x" : 300,
-    "y" : 400,
+    "y" : 350,
     #dimensões
-    "largura": 120,
-    "altura": 146,
+    "largura": 220,
+    "altura": 246,
     #velocidade
     "velocidade": 6.6,
     "animacoes": {
@@ -40,7 +39,6 @@ Player = {
     "acao" : "parado",
     "frame_atual": 0, 
     "tempo_animacao" : 0,
-    "rect" : pygame.Rect(300, 400, 60, 76)
     }
     #retangulo
 Player["rect"] = pygame.Rect(
@@ -76,10 +74,17 @@ def move(p):
 
 def animar (Player, dt):
     frames = Player["animacoes"][Player["acao"]]    
-    Player["frame_atual"] = 0
-    
+    Player["tempo_animacao"] += dt
+    if Player["tempo_animacao"] >= 0.1:
+        Player["tempo_animacao"] = 0
+        Player["frame_atual"] += 1
+    if Player["frame_atual"] >= len(frames):
+        Player["frame_atual"] = 0
+
     #desenha o personagem na tela
 def draw(Player, tela):
-    frames = Player["animacoes"] [Player["acao"]]
+    frames = Player["animacoes"][Player["acao"]]
+    if Player["frame_atual"] >= len(frames):
+        Player["frame_atual"] = 0
     imagem = frames[Player["frame_atual"]]
     tela.blit(imagem, Player["rect"])
