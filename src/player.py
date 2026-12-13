@@ -13,7 +13,7 @@ def carregar_muquirana(linha, quantd):
         frame = style_sprite.subsurface((x, y, LARG_frame, ALT_frame)
 )
 
-        frame = pygame.transform.scale(frame,(200, 226))
+        frame = pygame.transform.scale(frame,(220, 246))
         frames.append(frame)
     return frames
 
@@ -27,10 +27,10 @@ Player = {
     "x" : 300,
     "y" : 350,
     #dimensões
-    "largura": 200,
-    "altura": 226,
+    "largura": 150,
+    "altura": 200,
     #velocidade
-    "velocidade": 10,
+    "velocidade": 6.6,
     "animacoes": {
         "parado" : parado,
         "correndo_direita" : correndo_direita,
@@ -39,6 +39,7 @@ Player = {
     "acao" : "parado",
     "frame_atual": 0, 
     "tempo_animacao" : 0,
+    "direcao": "direita",
     }
     #retangulo
 Player["rect"] = pygame.Rect(
@@ -54,8 +55,12 @@ def move(p):
         teclas = pygame.key.get_pressed()
         if teclas [pygame.K_d]:
             p["rect"].x += p["velocidade"]
+            p["acao"] = "correndo_direita"
+            p["direcao"] = "direita"
         if teclas [pygame.K_a]:
             p["rect"].x -= p["velocidade"]
+            p["acao"] = "correndo_esquerda"
+            p["direcao"] = "esquerda"
         #bordas
         if p["rect"].left < 0:
             p["rect"].left = 0
@@ -87,4 +92,7 @@ def draw(Player, tela):
     if Player["frame_atual"] >= len(frames):
         Player["frame_atual"] = 0
     imagem = frames[Player["frame_atual"]]
-    tela.blit(imagem, Player["rect"])
+    if Player["acao"] == "parado" and Player["direcao"] == "esquerda":
+        imagem = pygame.transform.flip(imagem, True, False)
+    tela.blit(imagem, (Player["rect"].x - 50, Player["rect"].y - 0))
+    pygame.draw.rect(tela, (255, 0, 0), Player["rect"], 2)
