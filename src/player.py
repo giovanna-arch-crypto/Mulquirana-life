@@ -30,7 +30,7 @@ Player = {
     "largura": 150,
     "altura": 200,
     #velocidade
-    "velocidade": 6.6,
+    "velocidade": 10,
     "animacoes": {
         "parado" : parado,
         "correndo_direita" : correndo_direita,
