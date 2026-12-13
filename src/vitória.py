@@ -1,4 +1,4 @@
-
+import pygame
 #cores
 branco = (255, 255, 255)
 verde = (0, 255, 0)
