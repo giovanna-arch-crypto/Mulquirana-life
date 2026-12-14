@@ -137,8 +137,6 @@ while rodando:
             if total >= 500:
                 estado = "boss"
             if total < 0:
-                with open("checkpoint.csv", "w") as arq:
-                    arq.write("")
                 estado = "derrota"
         draw(Player, tela)
     elif estado == "derrota":
