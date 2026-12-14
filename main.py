@@ -117,8 +117,6 @@ while rodando:
                     elif resultado == "sair":
                         rodando = False
                     elif resultado == "reiniciar":
-                        with open("checkpoint.csv", "w") as arq:
-                            arq.write("")
                         estado = "derrota"
     #desenho do menu
     if estado == "menu":
