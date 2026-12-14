@@ -35,7 +35,6 @@ def criar_cupom():
     cupom = {
         #posições
         "funcao": random.choice([10,25,50,-10,-25]), #pra escolher uma função aleatória dentro do vetor
-        "img_func": img_igual("funcao"),
         "x": random.randint(0, 450), #pra aparecer em cantos aleatórios
         "y": random.randint(-700, -50),
         #dimensões
